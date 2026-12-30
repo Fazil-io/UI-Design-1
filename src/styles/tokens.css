@@ -1,0 +1,64 @@
+/* Bugiri Naturals — Design Tokens */
+:root {
+  /* Brand Palette */
+  --color-forest: #355C35;
+  --color-forest-deep: #264226;
+  --color-natural: #477A3D;
+  --color-natural-hover: #3B6832;
+  --color-brown: #38251C;
+  --color-brown-muted: #5E483C;
+  --color-brown-soft: #7B665A;
+  --color-ivory: #F5F0E6;
+  --color-ivory-light: #FAF7F2;
+  --color-cream: #EDE5D6;
+  --color-cream-dark: #E2D7C3;
+  --color-white: #FFFFFF;
+
+  /* Hairlines & Overlays */
+  --border-subtle: rgba(56, 37, 28, 0.12);
+  --border-green-subtle: rgba(53, 92, 53, 0.22);
+  --border-ivory-subtle: rgba(245, 240, 230, 0.2);
+
+  /* Soft Natural Shadows */
+  --shadow-card: 0 18px 42px -18px rgba(56, 37, 28, 0.22), 0 4px 14px -6px rgba(53, 92, 53, 0.08);
+  --shadow-card-hover: 0 26px 54px -20px rgba(56, 37, 28, 0.28), 0 8px 22px -8px rgba(53, 92, 53, 0.12);
+  --shadow-header: 0 8px 28px -14px rgba(56, 37, 28, 0.14);
+  --shadow-drawer: -12px 0 48px -12px rgba(38, 66, 38, 0.22);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 2rem + 3.4vw, 4.9rem);
+
+  /* Spacing & Layout */
+  --container-max: 1260px;
+  --container-wide: 1380px;
+  --gutter: clamp(1.25rem, 3.5vw, 2.75rem);
+  --header-height: 82px;
+
+  /* Radii */
+  --radius-card: 18px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+  --radius-input: 12px;
+
+  /* Motion */
+  --ease-botanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 220ms;
+  --duration-med: 420ms;
+  --duration-slow: 720ms;
+
+  /* Layers */
+  --z-header: 40;
+  --z-backdrop: 50;
+  --z-drawer: 60;
+}

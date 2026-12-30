@@ -1,0 +1,88 @@
+/* Subtle Botanical Animations & Scroll Reveals */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gentlePulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroRise var(--duration-slow) var(--ease-botanical) forwards;
+}
+
+.hero-enter--1 {
+  animation-delay: 80ms;
+}
+
+.hero-enter--2 {
+  animation-delay: 190ms;
+}
+
+.hero-enter--3 {
+  animation-delay: 300ms;
+}
+
+.hero-enter--4 {
+  animation-delay: 420ms;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 720ms var(--ease-botanical),
+    transform 720ms var(--ease-botanical);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

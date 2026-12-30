@@ -1,0 +1,209 @@
+.cat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.65rem);
+  align-items: stretch;
+}
+
+.cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--color-ivory);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid rgba(56, 37, 28, 0.08);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-med) var(--ease-botanical),
+    box-shadow var(--duration-med) var(--ease-botanical),
+    border-color var(--duration-med) var(--ease-botanical);
+}
+
+.cat-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(71, 122, 61, 0.28);
+}
+
+.cat-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-cream);
+}
+
+.cat-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 780ms var(--ease-botanical);
+}
+
+.cat-card:hover .cat-card__img {
+  transform: scale(1.06);
+}
+
+.cat-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.3rem 1.5rem 1.45rem;
+  background-color: var(--color-ivory);
+}
+
+.cat-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cat-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.3rem + 0.5vw, 1.78rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-brown);
+  transition: color var(--duration-fast) ease;
+}
+
+.cat-card:hover .cat-card__title {
+  color: var(--color-forest);
+}
+
+.cat-card__desc {
+  margin-top: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-brown-muted);
+  letter-spacing: 0.01em;
+}
+
+.cat-card__cta {
+  margin-top: auto;
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(53, 92, 53, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-natural);
+  transition: color var(--duration-fast) ease;
+}
+
+.cat-card__cta-short {
+  display: none;
+}
+
+.cat-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--duration-med) var(--ease-botanical);
+}
+
+.cat-card:hover .cat-card__cta {
+  color: var(--color-forest);
+}
+
+.cat-card:hover .cat-card__arrow {
+  transform: translateX(6px);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .cat-cards {
+    gap: 1rem;
+  }
+
+  .cat-card__body {
+    padding: 1.1rem 1.15rem 1.25rem;
+  }
+}
+
+/* Mobile: single row, three-column box layout */
+@media (max-width: 767px) {
+  .cat-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .cat-card {
+    flex-direction: column;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .cat-card__media {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .cat-card__body {
+    padding: 0.65rem 0.45rem 0.72rem;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .cat-card__meta {
+    justify-content: center;
+  }
+
+  .cat-card__title {
+    font-size: clamp(0.92rem, 3.6vw, 1.2rem);
+    line-height: 1.12;
+  }
+
+  .cat-card__desc {
+    margin-top: 0.25rem;
+    margin-bottom: 0.55rem;
+    font-size: clamp(0.66rem, 2.5vw, 0.78rem);
+    line-height: 1.28;
+  }
+
+  .cat-card__cta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: clamp(0.66rem, 2.5vw, 0.78rem);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .cat-card__cta-full {
+    display: none;
+  }
+
+  .cat-card__cta-short {
+    display: inline;
+  }
+
+  .cat-card__arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media (max-width: 390px) {
+  .cat-cards {
+    gap: 0.42rem;
+  }
+
+  .cat-card {
+    border-radius: 12px;
+  }
+
+  .cat-card__body {
+    padding: 0.58rem 0.34rem 0.65rem;
+  }
+}

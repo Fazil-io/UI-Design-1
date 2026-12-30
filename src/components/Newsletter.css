@@ -1,0 +1,118 @@
+.newsletter {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background-color: var(--color-cream);
+  position: relative;
+}
+
+.newsletter__card {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(53, 92, 53, 0.14);
+  box-shadow: var(--shadow-card);
+}
+
+.newsletter__title {
+  margin-top: 1rem;
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+  color: var(--color-brown);
+}
+
+.newsletter__desc {
+  margin: 1rem auto 0;
+  max-width: 48ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-brown-muted);
+}
+
+.newsletter__form {
+  margin: 2.1rem auto 0;
+  max-width: 520px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.newsletter__input {
+  flex: 1;
+  min-height: 50px;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 37, 28, 0.22);
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.newsletter__input::placeholder {
+  color: var(--color-brown-soft);
+}
+
+.newsletter__input:focus {
+  outline: none;
+  border-color: var(--color-natural);
+  box-shadow: 0 0 0 3px rgba(71, 122, 61, 0.16);
+}
+
+.newsletter__input[aria-invalid='true'] {
+  border-color: #9e3a2b;
+  box-shadow: 0 0 0 3px rgba(158, 58, 43, 0.12);
+}
+
+.newsletter__submit {
+  flex-shrink: 0;
+  min-height: 50px;
+  padding-inline: 1.85rem;
+}
+
+.newsletter__feedback {
+  margin: 1.15rem auto 0;
+  max-width: 520px;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-input);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.newsletter__feedback--error {
+  background-color: rgba(158, 58, 43, 0.08);
+  border: 1px solid rgba(158, 58, 43, 0.28);
+  color: #7c281b;
+}
+
+.newsletter__feedback--info {
+  background-color: rgba(71, 122, 61, 0.09);
+  border: 1px solid rgba(71, 122, 61, 0.28);
+  color: var(--color-forest-deep);
+}
+
+.newsletter__feedback svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.newsletter__disclaimer {
+  margin-top: 1.15rem;
+  font-size: var(--text-xs);
+  color: var(--color-brown-soft);
+}
+
+@media (max-width: 560px) {
+  .newsletter__form {
+    flex-direction: column;
+  }
+
+  .newsletter__submit {
+    width: 100%;
+  }
+}
